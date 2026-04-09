@@ -9,8 +9,8 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Analise Funnelova — AI Agent",
-  description: "Chat with Analise Funnelova, your AI funnel analysis agent.",
+  title: "Analise Inspire — AI Agentka pro Funnel Prodej",
+  description: "Analise Inspire — AI agentka programu Funnel.in(ovace) od Vladi Vavrouškové.",
 };
 
 export default function RootLayout({
