@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import type { MessageParam } from "@anthropic-ai/sdk/resources/messages";
 
 const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -65,8 +66,8 @@ Propoj vždy s tím co klientka řekla.
 export async function POST(req: Request) {
   const { messages, userMessageCount } = await req.json();
 
-  const apiMessages: { role: string; content: string }[] = messages.map(
-    (m: { role: string; content: string }) => ({ role: m.role, content: m.content })
+  const apiMessages: MessageParam[] = messages.map(
+    (m: { role: "user" | "assistant"; content: string }) => ({ role: m.role, content: m.content })
   );
 
   if (userMessageCount >= 3) {
